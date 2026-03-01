@@ -1,0 +1,6 @@
+MODEL_PRICING = {
+    "MSA": 1,
+    "SENTIMENT_PRO": 3,
+    "EXPENSIVE_MODEL": 150  # для тестов
+}
+DEFAULT_COST = 1

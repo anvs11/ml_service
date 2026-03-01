@@ -1,0 +1,10 @@
+pika
+python-dotenv
+sqlmodel
+psycopg[binary]
+pydantic-settings
+torch
+transformers
+pika
+sqlmodel
+psycopg2-binary

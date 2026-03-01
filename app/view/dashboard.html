@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Личный кабинет</h1>
+<p>Здравствуйте, {{ user.email }}!</p>
+<p><strong>Ваш баланс:</strong> {{ balance }} кредитов</p>
+
+<hr>
+
+<h2>Пополнить баланс</h2>
+<form method="post" action="/web/recharge">
+  <input type="number" name="amount" min="1" value="100" required>
+  <button type="submit">Пополнить</button>
+</form>
+
+<hr>
+
+<h2>Отправить текст на анализ</h2>
+<form method="post" action="/web/predict">
+  <textarea name="text" placeholder="Введите текст..." required></textarea><br>
+  <button type="submit">Анализировать</button>
+</form>
+
+<hr>
+
+<h2>История предсказаний</h2>
+{% if predictions %}
+  <ul>
+  {% for p in predictions %}
+    <li>
+      "{{ p.input_text[:50] }}..." → <strong>{{ p.result or 'pending' }}</strong>
+      ({{ p.creation_time.strftime('%Y-%m-%d %H:%M') }})
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>Нет предсказаний.</p>
+{% endif %}
+
+<hr>
+
+<h2>История баланса</h2>
+{% if transactions %}
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>Дата</th>
+        <th>Тип</th>
+        <th>Сумма</th>
+        <th>Описание</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>
+          {% if tx.tx_type == 'recharge' %}
+            Пополнение
+          {% elif tx.tx_type == 'prediction' %}
+            Списание за предсказание
+          {% else %}
+            {{ tx.tx_type }}
+          {% endif %}
+        </td>
+        <td>{{ tx.amount }}</td>
+        <td>{{ tx.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Нет операций с балансом.</p>
+{% endif %}
+
+{% endblock %}

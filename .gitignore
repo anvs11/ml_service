@@ -1,0 +1,12 @@
+# Environment variables
+.env # Git проигнорирует файл
+
+# репозиторий должен быть чистым, поэтому прописываются следующие строки
+_pycache_/
+*.pyc
+.DS_Store
+.idea/
+*.log
+cookies.txt
+app/cookies.txt
+.env
